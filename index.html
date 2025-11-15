@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Aureate Interiors & Kitchens</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --gold: #d4a017;
+            --gold-soft: #e7c76a;
+            --charcoal: #1f2933;
+            --charcoal-soft: #323f4b;
+            --offwhite: #f7f4ef;
+            --sage: #a3b18a;
+            --terra: #c26a3d;
+            --radius-lg: 18px;
+            --radius-xl: 26px;
+            --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.18);
+            --shadow-light: 0 8px 20px rgba(0, 0, 0, 0.1);
+            --transition-fast: 0.2s ease;
+            --transition-med: 0.35s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at top left, #f9f4eb 0, #ece7dd 40%, #e2ddd3 100%);
+            color: var(--charcoal);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Layout */
+
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem 3rem;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            background: rgba(247, 244, 239, 0.85);
+            border-bottom: 1px solid rgba(212, 160, 23, 0.2);
+        }
+
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 30% 20%, #fff3c2 0, var(--gold-soft) 38%, var(--gold) 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--charcoal);
+            font-size: 1rem;
+        }
+
+        .brand-text-main {
+            font-family: "Playfair Display", serif;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .brand-text-sub {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            color: var(--charcoal-soft);
+            letter-spacing: 0.16em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a {
+            padding: 0.4rem 0.7rem;
+            border-radius: 999px;
+            transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+            font-weight: 500;
+            color: var(--charcoal-soft);
+        }
+
+        .nav-links a:hover {
+            background: rgba(212, 160, 23, 0.08);
+            color: var(--charcoal);
+            transform: translateY(-1px);
+        }
+
+        .nav-cta {
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            background: var(--charcoal);
+            color: white;
+            font-size: 0.9rem;
+            border: 1px solid #000;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+        }
+
+        .nav-cta:hover {
+            background: #111827;
+        }
+
+        /* Hero */
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+            gap: 2.5rem;
+            padding: 2.5rem 0 3.5rem;
+            align-items: center;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.15rem 0.8rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(212, 160, 23, 0.4);
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 0.9rem;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--terra);
+        }
+
+        .hero-title {
+            font-family: "Playfair Display", serif;
+            font-weight: 700;
+            font-size: clamp(2.1rem, 3vw, 2.7rem);
+            letter-spacing: 0.03em;
+            margin-bottom: 0.8rem;
+            color: var(--charcoal);
+        }
+
+        .hero-highlight {
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+            max-width: 32rem;
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 1.4rem 0 1.9rem;
+        }
+
+        .hero-stat {
+            min-width: 90px;
+        }
+
+        .hero-stat-number {
+            font-family: "Playfair Display", serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+
+        .hero-stat-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            padding: 0.7rem 1.5rem;
+            border-radius: 999px;
+            border: none;
+            outline: none;
+            background: linear-gradient(135deg, var(--charcoal) 0, #020617 100%);
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .btn-primary span.icon {
+            font-size: 1.05rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid rgba(31, 41, 55, 0.5);
+            border-radius: 999px;
+            padding: 0.7rem 1.2rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: #374151;
+            transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+        }
+
+        .btn-ghost img {
+            width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            object-fit: cover;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.7);
+            border-color: rgba(0, 0, 0, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .hero-note {
+            font-size: 0.78rem;
+            color: #6b7280;
+            margin-top: 0.6rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            min-height: 320px;
+            background: #111827;
+            isolation: isolate;
+        }
+
+        .hero-visual-main {
+            position: relative;
+            height: 100%;
+            background-image:
+                    linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent 40%),
+                    url("https://images.unsplash.com/photo-1617096198109-8cfb55b6187f?auto=format&fit=crop&w=1200&q=80");
+            background-size: cover;
+            background-position: center;
+            transform-origin: center;
+            transition: transform 2.5s ease;
+        }
+
+        .hero-visual:hover .hero-visual-main {
+            transform: scale(1.06);
+        }
+
+        .hero-tag-card {
+            position: absolute;
+            left: 1.2rem;
+            bottom: 1.2rem;
+            right: 1.2rem;
+            padding: 0.9rem 1rem;
+            border-radius: 16px;
+            background: rgba(17, 24, 39, 0.88);
+            color: #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.9rem;
+            backdrop-filter: blur(10px);
+            font-size: 0.8rem;
+        }
+
+        .hero-tag-title {
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .hero-tag-meta {
+            font-size: 0.7rem;
+            color: #9ca3af;
+        }
+
+        .hero-tag-pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-top: 0.35rem;
+        }
+
+        .hero-tag-pill {
+            border-radius: 999px;
+            padding: 0.1rem 0.5rem;
+            background: rgba(249, 250, 251, 0.1);
+            border: 1px solid rgba(249, 250, 251, 0.18);
+            font-size: 0.65rem;
+        }
+
+        .hero-tag-badge {
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            background: radial-gradient(circle at 20% 20%, #fefce8 0, #facc15 35%, #713f12 100%);
+            color: #111827;
+            font-weight: 600;
+        }
+
+        /* Section base */
+
+        section {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-heading {
+            font-family: "Playfair Display", serif;
+            font-size: 1.6rem;
+            margin-bottom: 0.2rem;
+            color: var(--charcoal);
+        }
+
+        .section-subtitle {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 1.4rem;
+        }
+
+        /* About */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+            gap: 2rem;
+        }
+
+        .about-card {
+            border-radius: var(--radius-lg);
+            padding: 1.4rem 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: var(--shadow-light);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            font-size: 0.9rem;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.8rem;
+        }
+
+        .pill {
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            font-size: 0.75rem;
+            color: #4b5563;
+        }
+
+        .about-columns {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.9rem;
+            font-size: 0.82rem;
+            color: #4b5563;
+        }
+
+        .about-columns h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: #111827;
+        }
+
+        /* Services cards */
+
+        .cards-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.3rem;
+        }
+
+        .card {
+            border-radius: var(--radius-lg);
+            padding: 1.3rem 1.2rem 1.1rem;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow-light);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            transition: transform var(--transition-med), box-shadow var(--transition-med), border-color var(--transition-med);
+            cursor: default;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.2);
+            border-color: rgba(212, 160, 23, 0.45);
+        }
+
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: rgba(212, 160, 23, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #111827;
+        }
+
+        .card-list {
+            list-style: none;
+            margin-top: 0.4rem;
+            display: grid;
+            gap: 0.25rem;
+        }
+
+        .card-list li::before {
+            content: "•";
+            color: var(--gold);
+            margin-right: 0.35rem;
+        }
+
+        /* Style selector and gallery */
+
+        .style-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .style-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .style-btn {
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.8);
+            font-size: 0.8rem;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.9);
+            color: #374151;
+            transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+        }
+
+        .style-btn.active {
+            background: var(--charcoal);
+            color: white;
+            border-color: #000;
+            transform: translateY(-1px);
+        }
+
+        .style-note {
+            font-size: 0.78rem;
+            color: #6b7280;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            transform-origin: center;
+            transition: transform var(--transition-med), box-shadow var(--transition-med), filter var(--transition-med), opacity var(--transition-med);
+            box-shadow: var(--shadow-light);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.9s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item:hover {
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.4);
+        }
+
+        .gallery-label {
+            position: absolute;
+            left: 0.9rem;
+            bottom: 0.9rem;
+            right: 0.9rem;
+            padding: 0.5rem 0.7rem;
+            border-radius: 12px;
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.7));
+            color: #e5e7eb;
+            font-size: 0.78rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .gallery-label-main {
+            font-weight: 600;
+        }
+
+        .gallery-label-sub {
+            font-size: 0.7rem;
+            color: #9ca3af;
+        }
+
+        .gallery-label-tag {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            border: 1px solid rgba(249, 250, 251, 0.3);
+        }
+
+        .gallery-item.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(6px) scale(0.98);
+            filter: grayscale(1);
+        }
+
+        /* Before / after slider */
+
+        .before-after-wrapper {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 1.6rem;
+            align-items: center;
+        }
+
+        .before-after-visual {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            min-height: 260px;
+        }
+
+        .before-after-image {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .before-after-image.before {
+            background-image: url("https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1200&q=80");
+            filter: grayscale(0.3) brightness(0.95);
+        }
+
+        .before-after-image.after {
+            background-image: url("https://images.unsplash.com/photo-1499933374294-4584851497cc?auto=format&fit=crop&w=1200&q=80");
+            clip-path: inset(0 0 0 50%);
+            transition: clip-path 0.25s ease;
+        }
+
+        .before-after-label {
+            position: absolute;
+            top: 0.9rem;
+            left: 0.9rem;
+            display: flex;
+            gap: 0.4rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #f9fafb;
+        }
+
+        .before-after-label span {
+            padding: 0.15rem 0.55rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .before-after-label span:nth-child(1) {
+            background: rgba(31, 41, 55, 0.9);
+        }
+
+        .before-after-slider-track {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .before-after-slider-line {
+            width: 2px;
+            height: 100%;
+            background: rgba(249, 250, 251, 0.7);
+            box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.3);
+        }
+
+        .before-after-slider-handle {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            background: rgba(17, 24, 39, 0.92);
+            border: 2px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f9fafb;
+            font-size: 0.9rem;
+            margin-top: -2px;
+        }
+
+        .before-after-control {
+            margin-top: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            font-size: 0.78rem;
+            color: #4b5563;
+        }
+
+        .before-after-control input[type="range"] {
+            width: 100%;
+            accent-color: var(--gold);
+            cursor: pointer;
+        }
+
+        /* Process timeline */
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 1.6rem;
+            align-items: flex-start;
+        }
+
+        .timeline {
+            list-style: none;
+            padding-left: 0;
+            border-left: 1px solid rgba(148, 163, 184, 0.6);
+            margin-left: 0.3rem;
+            display: grid;
+            gap: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 1.1rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -5px;
+            top: 0.05rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: var(--gold);
+            box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.3);
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.15rem;
+        }
+
+        .timeline-meta {
+            font-size: 0.7rem;
+            color: #6b7280;
+            margin-bottom: 0.1rem;
+        }
+
+        .process-note {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+
+        /* Testimonials */
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+            gap: 1.6rem;
+        }
+
+        .quote-card {
+            border-radius: var(--radius-lg);
+            padding: 1.1rem 1.2rem;
+            background: rgba(17, 24, 39, 0.98);
+            color: #e5e7eb;
+            font-size: 0.85rem;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-card::before {
+            content: "“";
+            position: absolute;
+            font-family: "Playfair Display", serif;
+            font-size: 4rem;
+            top: -1.4rem;
+            left: 0.1rem;
+            color: rgba(55, 65, 81, 0.9);
+        }
+
+        .quote-text {
+            margin-top: 0.7rem;
+        }
+
+        .quote-author {
+            margin-top: 0.9rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .quote-meta {
+            font-size: 0.7rem;
+            color: #9ca3af;
+        }
+
+        .testimonial-grid-small {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.9rem;
+        }
+
+        .quote-card-light {
+            border-radius: var(--radius-lg);
+            padding: 0.9rem 1rem;
+            background: rgba(255, 255, 255, 0.96);
+            color: #374151;
+            font-size: 0.8rem;
+            box-shadow: var(--shadow-light);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+        }
+
+        /* Contact */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+            gap: 1.6rem;
+        }
+
+        .contact-card {
+            border-radius: var(--radius-lg);
+            padding: 1.4rem 1.5rem;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: var(--shadow-light);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            font-size: 0.85rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.9rem 1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #4b5563;
+        }
+
+        input,
+        select,
+        textarea {
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.8);
+            padding: 0.45rem 0.7rem;
+            font-size: 0.84rem;
+            font-family: inherit;
+            background: rgba(249, 250, 251, 0.96);
+            outline: none;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 1px rgba(212, 160, 23, 0.4);
+            background: white;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .contact-hint {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-inline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: #4b5563;
+            margin-top: 0.9rem;
+        }
+
+        .contact-inline span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .contact-inline strong {
+            color: var(--charcoal);
+        }
+
+        .map-card {
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+            background: #111827;
+            color: #e5e7eb;
+            box-shadow: var(--shadow-soft);
+            font-size: 0.8rem;
+            display: grid;
+            gap: 0.7rem;
+        }
+
+        .map-faux {
+            border-radius: 14px;
+            background-image: linear-gradient(135deg, #172554 0, #020617 100%);
+            padding: 0.7rem;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
+        .map-faux-box {
+            border-radius: 12px;
+            background-image: linear-gradient(135deg, #f59e0b 0, #b45309 40%, #111827 100%);
+            height: 110px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-pin {
+            position: absolute;
+            left: 55%;
+            top: 38%;
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            border: 2px solid #fefce8;
+            background: #f97316;
+            box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.5);
+        }
+
+        .map-list {
+            font-size: 0.75rem;
+            color: #e5e7eb;
+            display: grid;
+            gap: 0.25rem;
+        }
+
+        .map-list strong {
+            color: #facc15;
+        }
+
+        /* Footer */
+
+        footer {
+            margin-top: 2rem;
+            padding: 1.5rem 0 0.3rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.4);
+            font-size: 0.78rem;
+            color: #6b7280;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+        }
+
+        /* Scroll reveal */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Contact success message */
+
+        .form-success {
+            margin-top: 0.4rem;
+            font-size: 0.78rem;
+            color: #15803d;
+            display: none;
+        }
+
+        .form-success.visible {
+            display: block;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 960px) {
+            .hero,
+            .about-grid,
+            .before-after-wrapper,
+            .process-grid,
+            .testimonials,
+            .contact-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hero {
+                padding-top: 1.8rem;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .cards-row,
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 720px) {
+            .navbar-inner {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: flex-end;
+                flex-wrap: wrap;
+            }
+
+            .page-wrapper {
+                padding: 0 1rem 2.5rem;
+            }
+
+            .cards-row,
+            .gallery-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .form-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<header id="home" class="navbar">
+    <div class="navbar-inner">
+        <div class="brand">
+            <div class="brand-badge">A</div>
+            <div>
+                <div class="brand-text-main">Aureate</div>
+                <div class="brand-text-sub">Interiors & Kitchens</div>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#styles">Styles</a>
+            <a href="#process">Process</a>
+            <a href="#contact">Contact</a>
+            <a href="#contact" class="nav-cta">Book a design visit</a>
+        </nav>
+    </div>
+</header>
+
+<main class="page-wrapper">
+    <!-- Hero -->
+    <section class="hero">
+        <div>
+            <div class="badge-pill">
+                <span class="badge-dot"></span>
+                <span>Luxury modular kitchens and interiors handcrafted in detail</span>
+            </div>
+            <h1 class="hero-title">
+                Elegant interiors that feel
+                <span class="hero-highlight">handcrafted for you.</span>
+            </h1>
+            <p class="hero-subtitle">
+                Aureate partners with you from concept to handover to design timeless kitchens and living spaces that work as beautifully as they look.
+            </p>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">300+</div>
+                    <div class="hero-stat-label">Homes transformed</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">4.9</div>
+                    <div class="hero-stat-label">Average rating</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">45</div>
+                    <div class="hero-stat-label">Day delivery promise</div>
+                </div>
+            </div>
+
+            <div class="hero-cta-row">
+                <button class="btn-primary" data-scroll="#contact">
+                    <span class="icon">✉️</span>
+                    <span>Book a free design consultation</span>
+                </button>
+                <button class="btn-ghost" data-scroll="#styles">
+                    <img src="https://images.unsplash.com/photo-1505691723518-36a5ac3be353?auto=format&fit=crop&w=200&q=80" alt="Aureate portfolio">
+                    <span>View portfolio</span>
+                </button>
+            </div>
+            <p class="hero-note">
+                Share your floor plan or schedule a home visit. Our designers bring material samples and render live 3D ideas on site.
+            </p>
+        </div>
+
+        <div class="hero-visual reveal">
+            <div class="hero-visual-main"></div>
+            <div class="hero-tag-card">
+                <div>
+                    <div class="hero-tag-title">Kitchen + dining makeover · 178 sq ft</div>
+                    <div class="hero-tag-meta">Matte lacquer cabinets, quartz countertop, hidden storage, warm ambient lighting.</div>
+                    <div class="hero-tag-pill-row">
+                        <span class="hero-tag-pill">Soft close drawers</span>
+                        <span class="hero-tag-pill">Integrated pantry</span>
+                        <span class="hero-tag-pill">10 year warranty</span>
+                    </div>
+                </div>
+                <div class="hero-tag-badge">
+                    3D preview in 48 hrs
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="reveal">
+        <h2 class="section-heading">Why Aureate</h2>
+        <p class="section-subtitle">Design studio with a build mindset - we obsess over millimeters, not just moodboards.</p>
+
+        <div class="about-grid">
+            <div class="about-card">
+                Our designers, engineers and craftsmen work as one team so your project flows smoothly from drawings to on-site execution. Every kitchen and wardrobe is custom built around your habits, storage needs and future upgrades.
+                <div class="pill-row">
+                    <span class="pill">Dedicated design partner</span>
+                    <span class="pill">Single point of contact</span>
+                    <span class="pill">Transparent project tracker</span>
+                </div>
+            </div>
+            <div class="about-columns">
+                <div>
+                    <h4>Made to last</h4>
+                    <p>We use high grade plywood, hardware from trusted global brands and moisture resistant finishes tested for Indian kitchens.</p>
+                </div>
+                <div>
+                    <h4>Made around you</h4>
+                    <p>Counter heights, storage zones, appliance placement and lighting layers are tailored to how you cook and live, not a catalog template.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="reveal">
+        <h2 class="section-heading">Services</h2>
+        <p class="section-subtitle">From single kitchen upgrades to full home interiors, Aureate handles every detail for you.</p>
+
+        <div class="cards-row">
+            <article class="card">
+                <div class="card-icon">🍳</div>
+                <h3 class="card-title">Modular & luxury kitchens</h3>
+                <p>Plan the perfect workflow for your cooking style, with smart storage and finishes that are easy to maintain.</p>
+                <ul class="card-list">
+                    <li>U, L, island and parallel layouts</li>
+                    <li>Built in hob, oven, dishwasher, chimney integration</li>
+                    <li>Corner units, pull out pantries, spice racks</li>
+                    <li>Quartz, granite, ceramic and solid surface counters</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">🛋️</div>
+                <h3 class="card-title">Living & bedroom interiors</h3>
+                <p>Seamless storage and accent walls that complement your architecture instead of overpowering it.</p>
+                <ul class="card-list">
+                    <li>TV units and media walls</li>
+                    <li>Wardrobes, walk in closets, study corners</li>
+                    <li>False ceiling and lighting layouts</li>
+                    <li>Material, color and furniture curation</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">📐</div>
+                <h3 class="card-title">3D design & turnkey execution</h3>
+                <p>End to end project handling that covers drawings, production, site work and quality checks.</p>
+                <ul class="card-list">
+                    <li>Detailed 2D drawings and 3D renders</li>
+                    <li>Factory finished modules for clean installations</li>
+                    <li>On site civil, electrical and false ceiling work</li>
+                    <li>10 year structure warranty and service support</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- Styles and gallery -->
+    <section id="styles" class="reveal">
+        <h2 class="section-heading">Explore styles</h2>
+        <p class="section-subtitle">Try different looks instantly. Filter by style to see how Aureate designs for different tastes.</p>
+
+        <div class="style-toolbar">
+            <div class="style-buttons">
+                <button class="style-btn active" data-style="all">All</button>
+                <button class="style-btn" data-style="modern">Modern</button>
+                <button class="style-btn" data-style="classic">Classic</button>
+                <button class="style-btn" data-style="minimal">Minimal</button>
+                <button class="style-btn" data-style="bold">Bold accents</button>
+            </div>
+            <div class="style-note">
+                Tip: Hover to reveal project details, click to imagine this look in your own space.
+            </div>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item" data-category="modern bold">
+                <img src="https://images.unsplash.com/photo-1505691723518-36a5ac3be353?auto=format&fit=crop&w=900&q=80" alt="Modern open kitchen">
+                <div class="gallery-label">
+                    <div>
+                        <div class="gallery-label-main">Modern island kitchen</div>
+                        <div class="gallery-label-sub">Handleless cabinets, oak veneer, hidden breakfast counter.</div>
+                    </div>
+                    <div class="gallery-label-tag">Modern · 180 sq ft</div>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="classic">
+                <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80" alt="Classic kitchen">
+                <div class="gallery-label">
+                    <div>
+                        <div class="gallery-label-main">Classic shaker kitchen</div>
+                        <div class="gallery-label-sub">Warm whites, framed shutters, farmhouse sink and brass details.</div>
+                    </div>
+                    <div class="gallery-label-tag">Classic · 150 sq ft</div>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="minimal modern">
+                <img src="https://images.unsplash.com/photo-1600585154340-0ef3c08c0632?auto=format&fit=crop&w=900&q=80" alt="Minimal living room">
+                <div class="gallery-label">
+                    <div>
+                        <div class="gallery-label-main">Minimal living space</div>
+                        <div class="gallery-label-sub">Low profile TV wall, concealed storage, neutral palette.</div>
+                    </div>
+                    <div class="gallery-label-tag">Minimal · 220 sq ft</div>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="bold modern">
+                <img src="https://images.unsplash.com/photo-1617099212847-5dbe8a4d1c46?auto=format&fit=crop&w=900&q=80" alt="Bold kitchen">
+                <div class="gallery-label">
+                    <div>
+                        <div class="gallery-label-main">Two tone kitchen</div>
+                        <div class="gallery-label-sub">Deep green base units with warm white overheads.</div>
+                    </div>
+                    <div class="gallery-label-tag">Bold · 130 sq ft</div>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="minimal classic">
+                <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=900&q=80" alt="Classic living">
+                <div class="gallery-label">
+                    <div>
+                        <div class="gallery-label-main">Classic living room</div>
+                        <div class="gallery-label-sub">Clean lines, soft fabrics and warm lighting layers.</div>
+                    </div>
+                    <div class="gallery-label-tag">Classic · 260 sq ft</div>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="modern minimal">
+                <img src="https://images.unsplash.com/photo-1521783593447-5702f2ac7a20?auto=format&fit=crop&w=900&q=80" alt="Modern bedroom">
+                <div class="gallery-label">
+                    <div>
+                        <div class="gallery-label-main">Warm modern bedroom</div>
+                        <div class="gallery-label-sub">Backlit headboard, floating side tables, hidden wardrobe handles.</div>
+                    </div>
+                    <div class="gallery-label-tag">Modern · 170 sq ft</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before / after -->
+    <section class="reveal">
+        <h2 class="section-heading">Slide to see the transformation</h2>
+        <p class="section-subtitle">Use the slider to compare a real kitchen before Aureate and after our redesign.</p>
+
+        <div class="before-after-wrapper">
+            <div>
+                <div class="before-after-visual" id="beforeAfterVisual">
+                    <div class="before-after-image before"></div>
+                    <div class="before-after-image after" id="afterImage"></div>
+
+                    <div class="before-after-label">
+                        <span>Before</span>
+                        <span>After Aureate</span>
+                    </div>
+
+                    <div class="before-after-slider-track" id="sliderTrack">
+                        <div class="before-after-slider-line"></div>
+                        <div class="before-after-slider-handle">⇆</div>
+                    </div>
+                </div>
+                <div class="before-after-control">
+                    <label for="beforeAfterRange">Drag to reveal the new kitchen</label>
+                    <input type="range" id="beforeAfterRange" min="0" max="100" value="50">
+                    <span>Left side is the original kitchen, right side is the redesigned space.</span>
+                </div>
+            </div>
+
+            <div>
+                <p style="font-size:0.9rem; color:#4b5563; margin-bottom:0.8rem;">
+                    In this home the family wanted more counter space, better storage and warmer lighting without moving plumbing. We reworked the layout, added tall pantry units and layered lighting without major civil changes.
+                </p>
+                <ul class="card-list" style="font-size:0.85rem; margin-bottom:0.7rem;">
+                    <li>30 percent more usable countertop area</li>
+                    <li>Hidden drawers inside deep pots and pans units</li>
+                    <li>Warm under cabinet lighting for late night cooking</li>
+                    <li>Integrated bins and tall pull out pantry near fridge</li>
+                </ul>
+                <p style="font-size:0.8rem; color:#6b7280;">
+                    Bring photographs of your existing space to our studio or share them on a call. We create similar before and after concepts tailored to your floor plan and budget.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="reveal">
+        <h2 class="section-heading">How we work with you</h2>
+        <p class="section-subtitle">A simple, transparent process so you always know what is happening inside your home.</p>
+
+        <div class="process-grid">
+            <div>
+                <ul class="timeline">
+                    <li class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-title">1. Discover your lifestyle</div>
+                        <div class="timeline-meta">Studio visit or video call · 60 minutes</div>
+                        <div>We map how you cook, entertain and live. You share your floor plan, inspiration images and appliances you plan to use.</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-title">2. Concept and estimate</div>
+                        <div class="timeline-meta">3D views and estimate in 3 to 5 days</div>
+                        <div>Your designer sends layout options, 3D renders and a clear cost breakup. Together you refine finishes and details.</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-title">3. Build and install</div>
+                        <div class="timeline-meta">Production 3 weeks · Installation 7 to 10 days</div>
+                        <div>Factory built modules arrive on site in ready to install form. Our team handles everything from false ceiling to final cleaning.</div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-title">4. Handover and aftercare</div>
+                        <div class="timeline-meta">10 year structure warranty</div>
+                        <div>We walk you through every mechanism, share maintenance tips and remain your first call for upgrades or service visits.</div>
+                    </li>
+                </ul>
+            </div>
+            <div class="about-card">
+                <h4 style="margin-bottom:0.4rem; font-size:0.95rem;">Track your project live</h4>
+                <p style="font-size:0.85rem; color:#4b5563;">
+                    Aureate clients receive a simple project dashboard that shows drawings, milestone dates and photos from the factory and site. You can approve finishes, request small changes and chat with your designer in one place.
+                </p>
+                <p class="process-note">
+                    Prefer everything handled while you are away. We coordinate with your building, manage site protection and keep you updated with progress photos.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="reveal">
+        <h2 class="section-heading">Homes that trust Aureate</h2>
+        <p class="section-subtitle">A small sample of the stories behind our projects.</p>
+
+        <div class="testimonials">
+            <article class="quote-card">
+                <div class="quote-text">
+                    Our old kitchen was dark and cluttered. Aureate reimagined the layout so we now have a breakfast island and everything has a place. The best part is how easy it is to clean and maintain. The team handled every detail without us chasing anyone.
+                </div>
+                <div class="quote-author">Rhea & Arjun · 3 BHK kitchen and living</div>
+                <div class="quote-meta">Full kitchen remodel, TV unit and bar console · Delivered in 38 days</div>
+            </article>
+            <div class="testimonial-grid-small">
+                <article class="quote-card-light">
+                    We worked entirely remotely while our home was being finished. The project tracker and weekly photo updates made it stress free. The wardrobes and study units fit exactly as per drawing.
+                    <div class="quote-author" style="margin-top:0.6rem;">Sanjay · NRI homeowner</div>
+                </article>
+                <article class="quote-card-light">
+                    Their designer noticed small things about how we cook and placed the scrap bin, spice drawers and everyday plates exactly where our hands reach naturally. It feels like the kitchen was designed around our habits.
+                    <div class="quote-author" style="margin-top:0.6rem;">Meera · Home baker</div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+        <h2 class="section-heading">Start your Aureate project</h2>
+        <p class="section-subtitle">Share a few details and our design team will reach out within one business day.</p>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-hint">
+                    Tell us about your home so we can pair you with the right designer. You can change your selections later.
+                </div>
+                <form id="contactForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Name *</label>
+                            <input type="text" id="name" name="name" placeholder="Your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+1 555 123 4567" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city" placeholder="Your city">
+                        </div>
+                        <div class="form-group">
+                            <label for="projectType">Project type</label>
+                            <select id="projectType" name="projectType">
+                                <option value="">Select</option>
+                                <option>Kitchen only</option>
+                                <option>Kitchen + 1 or 2 rooms</option>
+                                <option>Full home interiors</option>
+                                <option>Renovation of existing home</option>
+                                <option>New home in progress</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="timeline">Preferred timeline</label>
+                            <select id="timeline" name="timeline">
+                                <option value="">Select</option>
+                                <option>Within 1 month</option>
+                                <option>1 to 3 months</option>
+                                <option>3 to 6 months</option>
+                                <option>Just exploring</option>
+                            </select>
+                        </div>
+                        <div class="form-group full">
+                            <label for="details">Space details</label>
+                            <textarea id="details" name="details" placeholder="Share carpet area, number of rooms, whether it is a new home or renovation, and any specific requirements."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <span class="icon">📐</span>
+                        <span>Submit and get design call</span>
+                    </button>
+                    <div class="form-success" id="formSuccess">
+                        Thank you. Your details are in and an Aureate designer will contact you shortly.
+                    </div>
+                </form>
+                <div class="contact-inline">
+                    <span><strong>Call:</strong> +1 555 987 4321</span>
+                    <span><strong>Email:</strong> hello@aureate.studio</span>
+                </div>
+            </div>
+
+            <div class="map-card">
+                <div class="map-faux">
+                    <div class="map-faux-box">
+                        <div class="map-pin"></div>
+                    </div>
+                    <div class="map-list">
+                        <div><strong>Studio Aureate</strong></div>
+                        <div>Level 3, Design District</div>
+                        <div>Willow Park, Main Boulevard</div>
+                        <div>Open Tuesday to Sunday · 10 am to 8 pm</div>
+                        <div style="margin-top:0.4rem;">By appointment only for a focused design experience.</div>
+                    </div>
+                </div>
+                <div>
+                    Want us to visit your home instead. We offer at home measurements, material samples and on the spot layout suggestions in most neighborhoods.
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div>© <span id="yearSpan"></span> Aureate Interiors & Kitchens. All rights reserved.</div>
+    <div class="footer-links">
+        <a href="#home">Back to top</a>
+        <a href="#services">Services</a>
+        <a href="#styles">Portfolio</a>
+        <a href="#contact">Book a consult</a>
+    </div>
+</footer>
+
+<script>
+    // Smooth scroll for buttons and nav
+    document.querySelectorAll("[data-scroll]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            var target = document.querySelector(btn.getAttribute("data-scroll"));
+            if (target) {
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        });
+    });
+
+    document.querySelectorAll(".nav-links a[href^='#']").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+            var target = document.querySelector(link.getAttribute("href"));
+            if (target) {
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        });
+    });
+
+    // Style filter
+    var styleButtons = document.querySelectorAll(".style-btn");
+    var galleryItems = document.querySelectorAll(".gallery-item");
+
+    styleButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            styleButtons.forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            var style = btn.getAttribute("data-style");
+
+            galleryItems.forEach(function (item) {
+                var cat = item.getAttribute("data-category");
+                if (style === "all" || (cat && cat.indexOf(style) !== -1)) {
+                    item.classList.remove("hidden");
+                } else {
+                    item.classList.add("hidden");
+                }
+            });
+        });
+    });
+
+    // Before / after slider
+    var range = document.getElementById("beforeAfterRange");
+    var afterImage = document.getElementById("afterImage");
+    var sliderTrack = document.getElementById("sliderTrack");
+    var beforeAfterVisual = document.getElementById("beforeAfterVisual");
+
+    function updateBeforeAfterSlider(value) {
+        var v = Number(value);
+        // Clip from left side: inset(top right bottom left)
+        var rightClip = 100 - v;
+        afterImage.style.clipPath = "inset(0 " + rightClip + "% 0 0)";
+        var visualWidth = beforeAfterVisual.getBoundingClientRect().width;
+        var x = (v / 100) * visualWidth;
+        sliderTrack.style.left = x + "px";
+    }
+
+    if (range && afterImage && sliderTrack && beforeAfterVisual) {
+        updateBeforeAfterSlider(range.value);
+        range.addEventListener("input", function () {
+            updateBeforeAfterSlider(this.value);
+        });
+        window.addEventListener("resize", function () {
+            updateBeforeAfterSlider(range.value);
+        });
+    }
+
+    // Scroll reveal
+    var revealElements = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.14 });
+
+        revealElements.forEach(function (el) {
+            observer.observe(el);
+        });
+    } else {
+        revealElements.forEach(function (el) {
+            el.classList.add("visible");
+        });
+    }
+
+    // Contact form mock submit
+    var contactForm = document.getElementById("contactForm");
+    var formSuccess = document.getElementById("formSuccess");
+
+    if (contactForm && formSuccess) {
+        contactForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            formSuccess.classList.add("visible");
+            contactForm.reset();
+            range && updateBeforeAfterSlider(50);
+            window.setTimeout(function () {
+                formSuccess.classList.remove("visible");
+            }, 5000);
+        });
+    }
+
+    // Footer year
+    var yearSpan = document.getElementById("yearSpan");
+    if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+    }
+</script>
+</body>
+</html>
